@@ -9,7 +9,7 @@ export const PROFILE = {
   email: 'ihsan.ahmadsodeko@gmail.com',
   github: 'https://github.com/Ihsan-SIA/',
   githubUser: 'Ihsan-SIA',
-  linkedin: 'https://bit.ly/ihsanlinkedin',
+  linkedin: 'https://www.linkedin.com/in/ihsan-ahmad-sodeko-771775169/',
   site: 'https://ihsan-portfolio-eight.vercel.app/',
   cv: 'https://drive.google.com/file/d/1WcwxLUTGVdRPHsIuRa-kPu0tUey04Wwm/view?usp=sharing',
 }
