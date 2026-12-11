@@ -1,0 +1,74 @@
+@import '@fontsource/castoro/400.css';
+@import '@fontsource/castoro/400-italic.css';
+@import '@fontsource-variable/public-sans';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Palette carried over from the original Hudson-based site: warm grey paper, near-black, one orange-red accent. */
+:root {
+  --bg: 253 253 252;
+  --surface: 236 238 236;
+  --raised: 255 255 255;
+  --line: 218 220 218;
+  --ink: 24 24 24;
+  --mute: 94 95 94;
+  --accent: 197 54 24;
+  --accent-ink: 255 255 255;
+  --hot: 232 160 48;
+  color-scheme: light;
+}
+/* Any element with .theme-dark flips the same tokens to the dark palette (hero photo side, flagship panel, contact). */
+.theme-dark {
+  --bg: 26 26 26;
+  --surface: 36 36 36;
+  --raised: 44 44 44;
+  --line: 66 66 66;
+  --ink: 244 244 242;
+  --mute: 168 170 168;
+  --accent: 240 106 74;
+  --accent-ink: 20 20 20;
+  --hot: 240 176 72;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body { @apply bg-bg text-ink font-sans antialiased; text-rendering: optimizeLegibility; }
+  ::selection { background: rgb(var(--accent) / 0.25); }
+  :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; }
+  h1, h2, h3, h4 { @apply font-display; font-weight: 400; letter-spacing: -0.01em; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-6xl px-6 sm:px-10; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.25em] text-accent; }
+  .btn { @apply inline-flex h-14 items-center justify-center gap-2 border-2 px-6 text-xs font-medium uppercase tracking-[0.22em] transition duration-200; }
+  .btn-primary { @apply btn border-ink bg-ink text-bg hover:border-accent hover:bg-accent hover:text-accent-ink; }
+  .btn-accent { @apply btn border-accent bg-accent text-accent-ink hover:brightness-110; }
+  .btn-ghost { @apply btn border-ink text-ink hover:bg-ink hover:text-bg; }
+  .card { @apply border border-line bg-surface; }
+  .bar-heading { @apply flex items-center gap-3 font-display text-2xl; }
+  .bar-heading::before { content: ''; @apply h-5 w-[3px] bg-accent; }
+}
+
+.js-reveal .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.js-reveal .reveal.in { opacity: 1; transform: none; }
+
+/* The flagship panel's one animation: a request travelling down the layers. */
+.sysmap-packet { animation: travel 6s linear infinite; }
+.sysmap-row { animation: lit 6s linear infinite; animation-delay: calc(var(--i) * 1s - 0.3s); }
+@keyframes travel { 0% { top: 0; opacity: 0 } 4% { opacity: 1 } 96% { opacity: 1 } 100% { top: 100%; opacity: 0 } }
+@keyframes lit {
+  0%, 14% { border-color: rgb(var(--accent)); background-color: rgb(var(--accent) / .14); }
+  22%, 100% { border-color: rgb(var(--line)); background-color: rgb(var(--surface)); }
+}
+.sysmap-row[aria-pressed='true'] { animation: none; border-color: rgb(var(--accent)); background-color: rgb(var(--accent) / .14); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .js-reveal .reveal { opacity: 1; transform: none; }
+  .sysmap-packet { display: none; }
+}
